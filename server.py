@@ -22,8 +22,12 @@ def handle(path, log_text):
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        with open(DATA_FILE, encoding="utf-8") as f:
-            code, body = handle(self.path, f.read())
+        log_text = ""
+        if self.path == "/summary":
+            with open(DATA_FILE, encoding="utf-8") as f:
+                log_text = f.read()
+
+        code, body = handle(self.path, log_text)
         self.send_response(code)
         self.send_header("Content-Type", "application/json")
         self.end_headers()
