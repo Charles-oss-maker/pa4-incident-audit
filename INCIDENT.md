@@ -49,3 +49,13 @@ Cause:The ports property was defined as a string instead of a YAML list.
 Fix: Changed the ports property to a list containing the "8811:8811" mapping.
 
 Prevent:Validate Compose files with docker compose config before deployment.
+
+## Fault 6: Incorrect creates path in Ansible playbook
+
+Symptom:Ansible could repeatedly execute the linkwatch startup command.
+
+Cause: The creates option checked /tmp/linkwatch.out, but the command created linkwatch.out inside /opt/linkwatch.
+
+Fix: Changed the creates path to /opt/linkwatch/linkwatch.out.
+
+Prevent: Ensure Ansible creates checks match the actual file paths used by commands.
