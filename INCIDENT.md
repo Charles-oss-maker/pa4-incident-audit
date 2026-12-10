@@ -77,3 +77,8 @@ Cause: The do_GET() method opened the log file for every HTTP request, including
 Fix: Changed do_GET() to read the log file only when the requested path is /summary.
 
 Prevent: Test HTTP endpoints independently, including when required data files are unavailable.
+
+## Optional
+
+R1: The Nagios Seed service check expected seed 18 instead of 11. Fixed it by changing the expected value to 11 in optional/bytown.cfg.
+R2: Event 65 in optional/events.ndjson used single quotes, making the line invalid JSON. Fixed it by replacing the single quotes with double quotes.

@@ -129,7 +129,7 @@
 {"index": {"_index": "bytown-events"}}
 {"id": 64, "path": "/api/devices", "status": 301, "bytes": 374}
 {"index": {"_index": "bytown-events"}}
-{'id': 65, 'path': '/login', 'status': 200, 'bytes': 4050}
+{"id": 65, "path": "/login", "status": 200, "bytes": 4050}
 {"index": {"_index": "bytown-events"}}
 {"id": 66, "path": "/login", "status": 301, "bytes": 2712}
 {"index": {"_index": "bytown-events"}}
