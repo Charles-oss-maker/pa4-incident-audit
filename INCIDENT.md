@@ -27,3 +27,15 @@ Symptom: The test job could not access the repository files needed to run pytest
 Fix: Added actions/checkout@v5 before the Python setup step in the test job.
 
 Prevent: Ensure every job that needs repository files checks out the code before running commands.
+
+
+## Fault 4: Dockerfile uses SEED before declaring it
+
+Symptom: The Docker image could have an empty or incorrect seed label.
+
+Cause: The LABEL instruction referenced `$SEED` before the ARG instruction declared it.
+
+Fix: Moved `ARG SEED=11` above the LABEL instruction.
+
+Prevent: Declare Docker build arguments before using them in instructions.
+
