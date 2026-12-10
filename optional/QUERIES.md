@@ -8,7 +8,7 @@ Index: `bytown-events`. Elasticsearch listens on `localhost:9200`.
 curl -X GET "http://localhost:9200/bytown-events/_count" -H 'Content-Type: application/json' -d '{"query":{"range":{"status":{"gte":500}}}}'
 ```
 
-Golden signal: (one sentence)
+Golden signal: The first query measures the error rate by counting events with HTTP status codes of 500 or higher.
 
 ## Count the events for each status code
 
