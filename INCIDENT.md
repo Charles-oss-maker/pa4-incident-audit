@@ -39,3 +39,13 @@ Fix: Moved `ARG SEED=11` above the LABEL instruction.
 
 Prevent: Declare Docker build arguments before using them in instructions.
 
+
+## Fault 5: Invalid ports format in compose.yaml
+
+Symptom: Docker Compose could not correctly validate the port mapping.
+
+Cause:The ports property was defined as a string instead of a YAML list.
+
+Fix: Changed the ports property to a list containing the "8811:8811" mapping.
+
+Prevent:Validate Compose files with docker compose config before deployment.
